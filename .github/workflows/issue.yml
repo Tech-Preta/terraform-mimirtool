@@ -9,11 +9,13 @@ permissions: {}
 jobs:
   resposta-automatica:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
 
     steps:
-    - uses: derekprior/add-autoresponse@master
+    - uses: derekprior/add-autoresponse@ef9fab24927e98835d55c976ac1af2138492206e # v0.1
       env:
-        GITHUB_TOKEN: ${{ secrets.USER_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
         respondableId: ${{ github.event.issue.node_id }}
         response: "Obrigado @${{ github.event.issue.user.login }} por criar esta issue. Se esta issue é sobre um bug, pergunta sobre o produto ou solicitação de funcionalidade: você pode me enviar um e-mail para contato@nataliagranato.xyz"
